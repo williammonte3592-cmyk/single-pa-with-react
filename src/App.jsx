@@ -4,7 +4,7 @@ import SearchBar from "./components/SearchBar";
 import Header from "./components/Header";
 import ProjectList from "./components/ProjectList";
 import { useState } from "react";
-import "./styles.css";
+import "./App.css";
 
  function App() {
   const [projects, setProjects] = useState([]);
