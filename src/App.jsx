@@ -23,8 +23,8 @@ import "./styles.css";
   return (
     <div className="app">
       <header className="header">
-        <h1 title>Personal Project Showcase</h1>
-        <p>Manage your creative work in one place</p>
+        <h1 title> Project Showcase</h1>
+        <p>Manage your work in one place</p>
       </header>
 
       <main className="dashboard">
