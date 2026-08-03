@@ -1,45 +1,36 @@
-
-import AddProjectForm from "./components/AddProjectForm";
-import SearchBar from "./components/SearchBar";
-import Header from "./components/Header";
-import ProjectList from "./components/ProjectList";
 import { useState } from "react";
+import AddProject from "./components/AddProject";
+import SearchBar from "./components/SearchBar";
+import ProjectList from "./components/ProjectList";
 import "./App.css";
 
- function App() {
-  const [projects, setProjects] = useState([]);
-  const [searchTerm, setSearchTerm] = useState("");
+function App() {
+  const [projects, setProjects] = useState([
+    { title: "Project Name", description: "Description" },
+  ]);
 
-  const handleAddProject = (project) => {
-    setProjects((prev) => [...prev, { id: crypto.randomUUID(), ...project }]);
+  const [search, setSearch] = useState("");
+
+  const addProject = (project) => {
+    setProjects([...projects, project]);
   };
 
-  const filteredProjects = projects.filter(
-    (p) =>
-      p.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      p.description.toLowerCase().includes(searchTerm.toLowerCase()),
+  const filtered = projects.filter((p) =>
+    p.title.toLowerCase().includes(search.toLowerCase()),
   );
 
   return (
-    <div className="app">
-      <header className="header">
-        <h1 title> Project Showcase</h1>
-        <p>Manage your work in one place</p>
-      </header>
+    <div className="container">
+      <h1 className="title">Showcase App</h1>
 
-      <main className="dashboard">
-        <section className="left-panel">
-          <AddProjectForm onAddProject={handleAddProject} />
-          <SearchBar value={searchTerm} onChange={setSearchTerm} />
-        </section>
+      <AddProject onAdd={addProject} />
 
-        <section className="right-panel">
-          <ProjectList projects={filteredProjects} />
-        </section>
-      </main>
-
-      
+      <div className="box">
+        <SearchBar search={search} setSearch={setSearch} />
+        <ProjectList projects={filtered} />
+      </div>
     </div>
   );
 }
+
 export default App;

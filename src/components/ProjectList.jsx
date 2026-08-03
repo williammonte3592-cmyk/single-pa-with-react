@@ -1,16 +1,13 @@
-import ProjectCard from "./ProjectCard";
+import ProjectItem from "./ProjectItem";
 
- function ProjectList({ projects }) {
-  if (projects.length === 0) {
-    return <p>No projects found.</p>;
-  }
-
+function ProjectList({ projects }) {
   return (
-    <div className="flex flex-col gap-1rem ">
-      {projects.map((p) => (
-        <ProjectCard key={p.id} project={p} />
+    <div className="box">
+      {projects.map((p, i) => (
+        <ProjectItem key={i} project={p} />
       ))}
     </div>
-  )
+  );
 }
+
 export default ProjectList;
